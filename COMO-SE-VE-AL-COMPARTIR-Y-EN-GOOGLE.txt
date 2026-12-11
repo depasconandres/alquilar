@@ -1,0 +1,120 @@
+PÁGINA: ALQUILAR (depasconandres.com/alquilar-departamento/)
+CÓMO SE VE AL COMPARTIR Y EN GOOGLE – instrucciones para WordPress
+Actualizado: 11/12/2026
+
+=====================================================================
+1. FAVICON
+=====================================================================
+Ya está hecho para toda la web desde Inicio. No hay que repetirlo.
+
+=====================================================================
+2. PLANTILLA Y DIRECCIÓN
+=====================================================================
+Página en blanco (sin menú, header ni footer del tema). El index.html ya
+trae su propio menú y footer.
+Pegar el HTML completo, tal cual, en un bloque de código de Bricks (sin
+cortarlo ni quitar los <script>).
+
+URL NUEVA: /alquilar-departamento/
+- Crear la página en https://depasconandres.com/alquilar-departamento/
+- Redirección 301 de /quieroalquilarmidepartamento/ a /alquilar-departamento/
+  (SEOPress → Redirecciones, o el plugin de redirecciones que use la web). Así no se pierde lo ganado en Google ni
+  los links viejos de redes.
+- Los menús de Inicio y Asesorías siguen apuntando a la URL vieja: con la
+  301 funcionan igual. En su próxima actualización ya irán a /alquilar-departamento/.
+
+=====================================================================
+3. GOOGLE (SEOPress → editar la página Alquilar)
+=====================================================================
+Título SEO:
+Depas con Andres | Alquilamos tu departamento en Lima
+
+Meta descripción:
+Más de 300 depas alquilados en Lima. Alquilamos tu departamento en 1 mes en promedio. Agente inmobiliario registrado desde 2015, 5 estrellas en Google.
+
+URL canónica: https://depasconandres.com/alquilar-departamento/
+Idioma: es_PE.
+
+=====================================================================
+4. AL COMPARTIR – WhatsApp / Facebook / LinkedIn (pestaña "Social")
+=====================================================================
+Imagen:       og-alquilar-1200x630.jpg  (1200 x 630, LISTA: viene en
+              este repo)
+Texto alt:    Andrés Velarde, agente, inversionista y creador de Depas con Andres
+Título:       Alquila tu depa | Depas con Andres
+Descripción:  Más de 300 depas alquilados en Lima, en 1 mes en promedio. 5 estrellas en Google.
+Twitter/X:    tarjeta "summary_large_image" (misma imagen y textos)
+
+=====================================================================
+5. QUE NO QUEDE DOBLE
+=====================================================================
+El index.html YA TRAE todo esto en el <head>.
+- Si se pone en el plugin: borrar del HTML las líneas <title>,
+  <meta name="description">, <meta property="og:..."> y
+  <meta name="twitter:...">.
+- Si NO se pone en el plugin: dejar el <head> tal cual.
+- El bloque <script type="application/ld+json"> (datos para Google y las
+  IAs) SE QUEDA: dice quién es Andrés, el registro 06195-PN-MVCS, el
+  servicio de alquiler con sus precios, las 6 preguntas frecuentes y el
+  video. En SEOPress, apagar su schema en esta página.
+
+=====================================================================
+6. ARCHIVOS Y ENLACES
+=====================================================================
+- Formulario: LISTO, ya funciona solo. Va dentro del index.html y envía
+  a la hoja y al correo de Andrés. No reemplazarlo por un formulario de
+  Bricks (no enviaría nada). Usar solo el index.html de esta entrega:
+  los archivos anteriores de Alquilar no envían.
+- Video de YouTube: LISTO (aomu4pezVbk, 1:55).
+- Subir a la RAÍZ de la web, con este nombre exacto:
+  https://depasconandres.com/og-alquilar-1200x630.jpg
+  https://depasconandres.com/miniatura-video-alquilar-1280x720.jpg
+  Si quedan en wp-content/uploads, cambiar esas rutas en el index.html
+  (og:image, twitter:image y el bloque ld+json).
+- Subir el llms.txt nuevo (repo inicio) a la raíz:
+  https://depasconandres.com/llms.txt  (ahora incluye Alquilar).
+- Si el tema mete algo más ancho y aparece scroll lateral:
+  html{overflow-x:hidden}
+  @supports (overflow-x:clip){html{overflow-x:clip}}
+
+=====================================================================
+7. PROBAR
+=====================================================================
+1. Vista al compartir: developers.facebook.com/tools/debug
+   → pegar https://depasconandres.com/alquilar-departamento/ → "Volver a extraer"
+2. Google: search.google.com/test/rich-results (debe mostrar las
+   preguntas frecuentes, el video y la ruta Inicio > Alquila tu depa)
+3. Search Console → Inspección de URL → Solicitar indexación de /alquilar-departamento/
+4. Ver código fuente: un solo <title>, una sola description,
+   un solo og:image.
+5. Abrir /quieroalquilarmidepartamento/ y comprobar que lleva a /alquilar-departamento/.
+6. Revisar en celular, tablet y compu (1366 y 1920): sin scroll lateral,
+   el botón fijo se esconde al llegar al footer.
+7. Andrés envía una solicitud de prueba y revisa que le llegue el correo
+   y la fila en la hoja.
+
+=====================================================================
+8. MEDIR (Google Analytics, Clarity y Pixel de Meta)
+=====================================================================
+El index.html ya trae el código. No instalar nada nuevo:
+- Google Analytics 4 (G-2TNYBPWNP9) y Clarity ya están en la web.
+  La página tiene que cargarlos como el resto de la web.
+- Eventos de esta página:
+  empieza_formulario  → tocó el formulario
+  formulario_alquilar → envió (con tipo de propiedad y de dónde vino)
+  error_formulario    → no se pudo enviar
+  click_whatsapp, ver_video, abre_cifra, abre_pregunta, abre_reel,
+  ve_seccion (hasta dónde baja) y los clics del menú y footer.
+- Pixel de Meta: si está instalado, el envío cuenta como "Lead" y
+  WhatsApp como "Contact".
+Links sugeridos para la bio:
+  https://depasconandres.com/alquilar-departamento/?utm_source=instagram&utm_medium=bio
+  https://depasconandres.com/alquilar-departamento/?utm_source=tiktok&utm_medium=bio
+
+=====================================================================
+9. QUE GOOGLE Y LAS IAs ME RECOMIENDEN
+=====================================================================
+- El bloque ld+json del index.html: NO borrarlo.
+- llms.txt nuevo en la raíz (punto 6).
+- robots.txt: que no bloquee GPTBot, OAI-SearchBot, ChatGPT-User,
+  ClaudeBot, Claude-SearchBot, PerplexityBot, Google-Extended ni Bingbot.
